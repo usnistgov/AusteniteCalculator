@@ -15,8 +15,8 @@
 # sys.path.insert(0, os.path.abspath('.'))
 import os
 import sys
-sys.path.insert(0, os.path.abspath('../../app'))
-
+sys.path.insert(0, os.path.abspath('root/AustCalc/app'))
+sys.path.insert(0, os.path.abspath('/Users/creuzige/Documents/NIST_Research/GitHub/AusteniteCalculator/app'))
 
 # -- Project information -----------------------------------------------------
 
@@ -35,6 +35,10 @@ release = '0.1'
 # ones.
 extensions = ['sphinx.ext.napoleon', 'sphinx.ext.autodoc']
 
+# Added so that Google Style comments with mulitple return values behaves
+# https://github.com/sphinx-doc/sphinx/issues/9119
+napoleon_custom_sections = [('Returns', 'params_style')]
+
 autodoc_default_flags = ['members']
 
 # Add any paths that contain templates here, relative to this directory.
@@ -46,16 +50,19 @@ templates_path = ['_templates']
 
 exclude_patterns = []
 
-autodoc_mock_imports = ["GSASIIscriptable", "plotly", "dash", "pandas", "dash_bootstrap_components", "numpy", "flask", "_tkinter"]
+autodoc_mock_imports = ["GSASIIscriptable","GSASIIpath", "plotly", "pandas", "numpy", "math", "atmdata", "json", "secrets", "tempfile","zipfile", "flask", "_tkinter", "scipy", "cmdstanpy", "xarray" ,"sys", "platform", "os", "io", "base64", "re", "pickle","time", "logging","cProfile","enum","copy","base64","matplotlib" ]
 
 # -- Options for HTML output -------------------------------------------------
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
 #
-html_theme = 'alabaster'
+#html_theme = 'alabaster'
+html_theme = 'classic'
+
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ['_static']
+# Seems to only apply for the 'alabaster' html_theme
+# html_static_path = ['_static']
